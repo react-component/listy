@@ -40,6 +40,9 @@ function VirtualList<T, K extends React.Key = React.Key>(
     direction,
     classNames,
     styles,
+    className,
+    style,
+    ...restProps
   } = props;
 
   // =============================== Refs ===============================
@@ -186,6 +189,7 @@ function VirtualList<T, K extends React.Key = React.Key>(
   // ============================== Render ==============================
   return (
     <RcVirtualList
+      {...restProps}
       ref={listRef}
       data={rows}
       direction={direction}
@@ -198,8 +202,8 @@ function VirtualList<T, K extends React.Key = React.Key>(
       prefixCls={prefixCls}
       virtual
       extraRender={extraRender}
-      className={classNames?.root}
-      style={styles?.root}
+      className={clsx(className, classNames?.root)}
+      style={{ ...style, ...styles?.root }}
     >
       {(row: Row<T, K>) =>
         row.type === 'group' ? (

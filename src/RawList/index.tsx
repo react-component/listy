@@ -30,6 +30,12 @@ function RawList<T, K extends React.Key = React.Key>(
     direction,
     classNames,
     styles,
+    className,
+    style,
+    // Only used by the virtual list; omit so they don't leak to the DOM.
+    itemHeight: _itemHeight,
+    scrollWidth: _scrollWidth,
+    ...restProps
   } = props;
 
   // =============================== Refs ===============================
@@ -108,10 +114,12 @@ function RawList<T, K extends React.Key = React.Key>(
   // ============================== Render ==============================
   return (
     <div
+      {...restProps}
       ref={holderRef}
       className={clsx(
         prefixCls,
         { [`${prefixCls}-rtl`]: direction === 'rtl' },
+        className,
         classNames?.root,
       )}
       dir={direction}
@@ -119,6 +127,7 @@ function RawList<T, K extends React.Key = React.Key>(
         maxHeight: height,
         overflowY: height === undefined ? undefined : 'auto',
         overflowAnchor: 'none',
+        ...style,
         ...styles?.root,
       }}
       onScroll={onScroll}
