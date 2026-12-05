@@ -45,7 +45,15 @@ export interface ListyRef {
   scrollTo: (config?: ListyScrollToConfig) => void;
 }
 
-export interface ListyProps<T, K extends React.Key = React.Key> {
+export type ListyHTMLAttributes = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'children' | 'dangerouslySetInnerHTML' | 'dir' | 'onScroll'
+>;
+
+export interface ListyProps<
+  T,
+  K extends React.Key = React.Key,
+> extends ListyHTMLAttributes {
   items?: T[];
   sticky?: boolean;
   itemHeight?: number;
@@ -62,7 +70,10 @@ export interface ListyProps<T, K extends React.Key = React.Key> {
   itemRender: (item: T, index: number) => React.ReactNode;
 }
 
-export interface ListComponentProps<T, K extends React.Key = React.Key> {
+export interface ListComponentProps<
+  T,
+  K extends React.Key = React.Key,
+> extends ListyHTMLAttributes {
   data: T[];
   sticky?: boolean;
   itemHeight?: number;
