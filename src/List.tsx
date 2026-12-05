@@ -94,14 +94,7 @@ function Listy<T, K extends React.Key = React.Key>(
   ref: React.Ref<ListyRef>,
 ) {
   // ============================== Props ==============================
-  const {
-    items,
-    virtual = true,
-    prefixCls = 'rc-listy',
-    dangerouslySetInnerHTML: _dangerouslySetInnerHTML,
-    ...restProps
-  } = props as ListyProps<T, K> &
-    Pick<React.HTMLAttributes<HTMLDivElement>, 'dangerouslySetInnerHTML'>;
+  const { items, virtual = true, prefixCls = 'rc-listy', ...restProps } = props;
 
   // =============================== Data ===============================
   const data = React.useMemo(() => items || [], [items]);

@@ -49,11 +49,4 @@ describe.each([
       background: 'rgb(4, 5, 6)',
     });
   });
-
-  it('still renders items when dangerouslySetInnerHTML is passed', () => {
-    renderListy({ dangerouslySetInnerHTML: { __html: '<b>injected</b>' } });
-
-    expect(screen.getByText('1')).toBeInTheDocument();
-    expect(screen.queryByText('injected')).not.toBeInTheDocument();
-  });
 });
