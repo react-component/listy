@@ -32,7 +32,6 @@ function RawList<T, K extends React.Key = React.Key>(
     styles,
     className,
     style,
-    // Only used by the virtual list; omit so they don't leak to the DOM.
     itemHeight: _itemHeight,
     scrollWidth: _scrollWidth,
     ...restProps

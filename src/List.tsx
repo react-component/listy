@@ -45,12 +45,6 @@ export interface ListyRef {
   scrollTo: (config?: ListyScrollToConfig) => void;
 }
 
-/**
- * Native attributes forwarded to the root element.
- * - `children` / `dangerouslySetInnerHTML`: content is rendered by `itemRender`.
- * - `dir`: use `direction` instead, which also toggles the RTL class.
- * - `onScroll`: declared below with the same semantics.
- */
 export type ListyHTMLAttributes = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   'children' | 'dangerouslySetInnerHTML' | 'dir' | 'onScroll'
@@ -104,8 +98,6 @@ function Listy<T, K extends React.Key = React.Key>(
     items,
     virtual = true,
     prefixCls = 'rc-listy',
-    // Excluded from the types; also drop it at runtime for untyped callers,
-    // since the root always renders its own children.
     dangerouslySetInnerHTML: _dangerouslySetInnerHTML,
     ...restProps
   } = props as ListyProps<T, K> &
