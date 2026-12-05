@@ -47,13 +47,13 @@ export interface ListyRef {
 
 /**
  * Native attributes forwarded to the root element.
- * - `children`: content is rendered by `itemRender`.
+ * - `children` / `dangerouslySetInnerHTML`: content is rendered by `itemRender`.
  * - `dir`: use `direction` instead, which also toggles the RTL class.
  * - `onScroll`: declared below with the same semantics.
  */
 export type ListyHTMLAttributes = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'children' | 'dir' | 'onScroll'
+  'children' | 'dangerouslySetInnerHTML' | 'dir' | 'onScroll'
 >;
 
 export interface ListyProps<
@@ -100,7 +100,16 @@ function Listy<T, K extends React.Key = React.Key>(
   ref: React.Ref<ListyRef>,
 ) {
   // ============================== Props ==============================
-  const { items, virtual = true, prefixCls = 'rc-listy', ...restProps } = props;
+  const {
+    items,
+    virtual = true,
+    prefixCls = 'rc-listy',
+    // Excluded from the types; also drop it at runtime for untyped callers,
+    // since the root always renders its own children.
+    dangerouslySetInnerHTML: _dangerouslySetInnerHTML,
+    ...restProps
+  } = props as ListyProps<T, K> &
+    Pick<React.HTMLAttributes<HTMLDivElement>, 'dangerouslySetInnerHTML'>;
 
   // =============================== Data ===============================
   const data = React.useMemo(() => items || [], [items]);
